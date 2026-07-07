@@ -231,22 +231,31 @@ def post_orchestrate(ctx: Context, node_input: Any):
     ctx.route = "final"
     return node_input
 
-@node
+@node(rerun_on_resume=True)
 def human_approval(ctx: Context, node_input: Any):
     """HITL step. Pauses execution using RequestInput to ask for approval."""
+    logger.info(f"--- HUMAN APPROVAL NODE ---")
+    logger.info(f"node_input={node_input} (type={type(node_input)})")
+    logger.info(f"ctx.resume_inputs={ctx.resume_inputs}")
+    logger.info(f"ctx.state={ctx.state.to_dict()}")
+    
     # Check if we are resuming with a response
     if ctx.resume_inputs and "user_decision" in ctx.resume_inputs:
         decision = ctx.resume_inputs["user_decision"]
+        logger.info(f"Found user_decision in resume_inputs: {decision}")
         if decision.lower().strip() == "approve":
             ctx.state["approval_granted"] = True
             ctx.state["needs_approval"] = False
+            logger.info("Approval granted. Setting state approval_granted=True, needs_approval=False")
             return "Transaction approved by user."
         else:
             ctx.state["approval_granted"] = False
             ctx.state["needs_approval"] = False
+            logger.info("Approval rejected. Setting state approval_granted=False, needs_approval=False")
             return "Transaction rejected by user."
             
     # Yield RequestInput to pause and request confirmation
+    logger.info("No user_decision found in resume_inputs. Yielding RequestInput.")
     return RequestInput(
         interrupt_id="user_decision",
         message="⚠️ A high-value budget adjustment/transaction was requested. Do you approve? (type 'approve' or 'reject')",
