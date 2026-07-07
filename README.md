@@ -50,7 +50,7 @@ graph TD
     OR --> PO[Post Orchestration]
     PO -- "needs_approval" --> HA[Human Approval Node]
     PO -- "final" --> FR[Final Response Node]
-    HA -- "Resumes turn" --> OR
+    HA -- "Final response" --> FR
 ```
 
 ## How to Run
@@ -117,7 +117,7 @@ Test the following scenarios in the playground UI:
    git add .
    git commit -m "Initial commit: budget-copilot ADK agent"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/budget-copilot.git
+   git remote add origin https://github.com/FahadMush/Personal-Finance-Organizer.git
    git push -u origin main
    ```
 

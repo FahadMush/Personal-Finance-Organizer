@@ -288,8 +288,8 @@ workflow = Workflow(
         Edge(from_node=post_orchestrate, to_node=human_approval, route="needs_approval"),
         Edge(from_node=post_orchestrate, to_node=final_response, route="final"),
         
-        # human_approval loops back to orchestrator unconditionally
-        Edge(from_node=human_approval, to_node=orchestrator),
+        # human_approval routes directly to final_response
+        Edge(from_node=human_approval, to_node=final_response),
     ]
 )
 

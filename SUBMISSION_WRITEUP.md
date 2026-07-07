@@ -19,7 +19,7 @@ graph TD
     OR --> PO[Post Orchestration]
     PO -- "needs_approval" --> HA[Human Approval Node]
     PO -- "final" --> FR[Final Response Node]
-    HA -- "Resumes turn" --> OR
+    HA -- "Final response" --> FR
 ```
 
 ## Concepts Used
